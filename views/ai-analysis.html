@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<!-- views/ai-analysis.html - Página de análise inteligente com IA -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Análise inteligente com IA - Smart Audit">
+    <title>Análise Inteligente - Smart Audit</title>
+    
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/ai-analysis.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Smart Audit</a>
+                
+                <ul class="nav-links">
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/checklists">Checklists</a></li>
+                    <li><a href="/audits">Auditorias</a></li>
+                    <li><a href="/reports">Relatórios</a></li>
+                    <li><a href="/ai-analysis" aria-current="page">IA Analysis</a></li>
+                </ul>
+                
+                <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header mb-4">
+                <div class="d-flex justify-between align-center">
+                    <div>
+                        <h1>🤖 Análise Inteligente</h1>
+                        <p class="text-secondary">Análise avançada com IA para auditoria direcionada</p>
+                    </div>
+                    <button class="btn btn-primary" id="analyzeBtn">
+                        🔍 Iniciar Análise
+                    </button>
+                </div>
+            </section>
+
+            <!-- Upload de Arquivos -->
+            <section class="upload-section mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📁 Upload de Documentos para Análise</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="upload-area">
+                            <input type="file" id="analysisFileInput" multiple accept=".pdf,.csv,.xlsx,.xls,.txt,.doc,.docx">
+                            <div class="upload-placeholder">
+                                <div class="upload-icon">📄</div>
+                                <h3>Arraste arquivos aqui ou clique para selecionar</h3>
+                                <p class="text-secondary">
+                                    Suporte para: PDF, Excel, CSV, Word, TXT<br>
+                                    Máximo 50MB por arquivo
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="upload-info">
+                            <h4>💡 Tipos de análise suportados:</h4>
+                            <ul>
+                                <li><strong>Planilhas de dados:</strong> Identificação de padrões e tendências</li>
+                                <li><strong>Documentos de procedimento:</strong> Extração de requisitos de auditoria</li>
+                                <li><strong>Relatórios anteriores:</strong> Análise de histórico e recomendações</li>
+                                <li><strong>Dados de produção:</strong> Identificação de setores críticos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Configurações de Análise -->
+            <section class="analysis-config mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">⚙️ Configurações de Análise</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid grid-3">
+                            <div class="form-group">
+                                <label class="form-label">Foco da Análise</label>
+                                <select class="form-select" id="analysisFocus">
+                                    <option value="all">Análise Completa</option>
+                                    <option value="quality">Foco em Qualidade</option>
+                                    <option value="safety">Foco em Segurança</option>
+                                    <option value="efficiency">Foco em Eficiência</option>
+                                    <option value="compliance">Foco em Conformidade</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Período de Análise</label>
+                                <select class="form-select" id="analysisPeriod">
+                                    <option value="30">Últimos 30 dias</option>
+                                    <option value="90">Últimos 90 dias</option>
+                                    <option value="180">Últimos 6 meses</option>
+                                    <option value="365">Último ano</option>
+                                    <option value="all">Todo o histórico</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Nível de Detalhamento</label>
+                                <select class="form-select" id="analysisDetail">
+                                    <option value="summary">Resumo Executivo</option>
+                                    <option value="detailed">Análise Detalhada</option>
+                                    <option value="comprehensive">Análise Abrangente</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Resultados da Análise -->
+            <section class="ai-analysis-container">
+                <div id="aiAnalysisResults" class="analysis-results-container">
+                    <!-- Resultados serão carregados dinamicamente -->
+                    <div class="empty-analysis-state">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">🤖</div>
+                        <h3>Pronto para Análise Inteligente</h3>
+                        <p class="text-secondary">
+                            Faça upload de documentos ou clique em "Iniciar Análise" para começar
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Histórico de Análises -->
+            <section class="analysis-history mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📚 Histórico de Análises</h2>
+                    </div>
+                    <div class="card-content">
+                        <div class="history-list">
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>Análise Completa - Janeiro 2025</h4>
+                                    <p class="text-secondary">15 recomendações geradas • 3 críticas</p>
+                                </div>
+                                <div class="history-actions">
+                                    <button class="btn btn-sm btn-outline">Ver Detalhes</button>
+                                    <button class="btn btn-sm btn-secondary">Baixar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="history-item">
+                                <div class="history-info">
+                                    <h4>Análise de Segurança - Dezembro 2024</h4>
+                                    <p class="text-secondary">8 recomendações geradas • 1 crítica</p>
+                                </div>
+                                <div class="history-actions">
+                                    <button class="btn btn-sm btn-outline">Ver Detalhes</button>
+                                    <button class="btn btn-sm btn-secondary">Baixar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Audit - Desenvolvido por: <strong>Ely Freitas Costa - FIELD VD</strong></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/ai-analysis.js"></script>
+</body>
+</html>

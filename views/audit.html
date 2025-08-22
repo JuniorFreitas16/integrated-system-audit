@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- views/audit.html - Página de execução de auditoria -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Executar auditoria - Integrated System - Audit">
+    <title>Executar Auditoria - Integrated System - Audit</title>
+    
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/audit.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Integrated System - Audit</a>
+                
+                <ul class="nav-links">
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/checklists">Checklists</a></li>
+                    <li><a href="/audits">Auditorias</a></li>
+                    <li><a href="/reports">Relatórios</a></li>
+                    <li><a href="/create-checklist">Criar Checklist</a></li>
+                </ul>
+                
+                <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container audit-container">
+            <!-- Audit Header -->
+            <section class="audit-header">
+                <h1 id="auditTitle" class="audit-title">Carregando...</h1>
+                <p id="auditDescription" class="audit-description">Carregando descrição...</p>
+                
+                <!-- Informações da Auditoria -->
+                <form id="auditInfoForm" class="audit-meta">
+                    <div class="meta-field">
+                        <label for="auditorName">Auditor *</label>
+                        <input type="text" id="auditorName" name="auditorName" required>
+                    </div>
+                    <div class="meta-field">
+                        <label for="sector">Setor *</label>
+                        <input type="text" id="sector" name="sector" required>
+                    </div>
+                    <div class="meta-field">
+                        <label for="supplier">Fornecedor</label>
+                        <input type="text" id="supplier" name="supplier">
+                    </div>
+                    <div class="meta-field">
+                        <label for="productionLine">Linha de Produção</label>
+                        <input type="text" id="productionLine" name="productionLine">
+                    </div>
+                    <div class="meta-field">
+                        <label for="procedures">Procedimento</label>
+                        <input type="text" id="procedures" name="procedures">
+                    </div>
+                </form>
+            </section>
+
+            <!-- Progress Section -->
+            <section class="progress-section">
+                <div class="progress-header">
+                    <span class="progress-text">Progresso da Auditoria</span>
+                    <span id="progressPercentage" class="progress-percentage">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progressFill" class="progress-bar-fill" style="width: 0%"></div>
+                </div>
+                <div class="progress-details">
+                    <span id="progressText" class="progress-text">0 de 0 campos preenchidos</span>
+                </div>
+            </section>
+
+            <!-- Audit Form -->
+            <section class="audit-form">
+                <div id="auditForm" class="form-container">
+                    <!-- Campos serão carregados dinamicamente -->
+                    <div class="loading-container">
+                        <div class="loading"></div>
+                        <p>Carregando formulário de auditoria...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Actions -->
+            <section class="form-actions">
+                <div class="auto-save-status">
+                    <div class="save-indicator"></div>
+                    <span>Auto-save: <span>Aguardando...</span></span>
+                </div>
+                
+                <div class="action-buttons">
+                    <button type="button" id="prevBtn" class="btn btn-secondary" disabled>
+                        ← Anterior
+                    </button>
+                    <button type="button" id="saveBtn" class="btn btn-outline">
+                        💾 Salvar Progresso
+                    </button>
+                    <button type="button" id="nextBtn" class="btn btn-secondary">
+                        Próximo →
+                    </button>
+                    <button type="button" id="submitBtn" class="btn btn-primary">
+                        ✅ Finalizar Auditoria
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Integrated System - Audit - Idealizado por: <strong>Klynger Teixeira e Jhonata Rosas</strong> - Desenvolvido por: <strong>Ely Freitas Costa - FIELD VD</strong></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/audit.js"></script>
+</body>
+</html>

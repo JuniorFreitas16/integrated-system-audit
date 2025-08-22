@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!-- views/edit-checklist.html - Página de edição de checklist -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Editar checklist de auditoria - Smart Audit">
+    <title>Editar Checklist - Smart Audit</title>
+    
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Smart Audit</a>
+                
+                <ul class="nav-links">
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/checklists">Checklists</a></li>
+                    <li><a href="/create-checklist">Criar Checklist</a></li>
+                </ul>
+                
+                <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header mb-4">
+                <div class="d-flex justify-between align-center">
+                    <div>
+                        <h1>Editar Checklist</h1>
+                        <p class="text-secondary">Modifique os campos e configurações do checklist</p>
+                    </div>
+                    <a href="/checklists" class="btn btn-secondary">
+                        ← Voltar para Checklists
+                    </a>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <div id="loadingState" class="text-center p-4">
+                <div class="loading"></div>
+                <p class="text-secondary mt-2">Carregando checklist...</p>
+            </div>
+
+            <!-- Formulário Principal -->
+            <form id="editChecklistForm" class="checklist-form" style="display: none;">
+                <!-- Informações Básicas -->
+                <section class="form-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">📝 Informações Básicas</h2>
+                        </div>
+                        <div class="card-content">
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label for="title" class="form-label">
+                                        Título do Checklist *
+                                    </label>
+                                    <input 
+                                        type="text" 
+                                        id="title" 
+                                        name="title" 
+                                        class="form-input" 
+                                        placeholder="Ex: Checklist de Segurança do Trabalho"
+                                        required
+                                    >
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="category" class="form-label">
+                                        Categoria *
+                                    </label>
+                                    <select id="category" name="category" class="form-select" required>
+                                        <option value="">Selecione uma categoria</option>
+                                        <option value="Segurança">Segurança</option>
+                                        <option value="Qualidade">Qualidade</option>
+                                        <option value="Meio Ambiente">Meio Ambiente</option>
+                                        <option value="Produção">Produção</option>
+                                        <option value="Manutenção">Manutenção</option>
+                                        <option value="Recursos Humanos">Recursos Humanos</option>
+                                        <option value="Financeiro">Financeiro</option>
+                                        <option value="Geral">Geral</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="description" class="form-label">
+                                    Descrição
+                                </label>
+                                <textarea 
+                                    id="description" 
+                                    name="description" 
+                                    class="form-textarea" 
+                                    rows="3"
+                                    placeholder="Descreva o propósito e escopo deste checklist..."
+                                ></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Construtor de Campos -->
+                <section class="form-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">🔧 Campos do Checklist</h2>
+                            <div class="field-types">
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('text')">
+                                    📝 Texto
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('textarea')">
+                                    📄 Texto Longo
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('select')">
+                                    📋 Lista Suspensa
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('radio')">
+                                    ⚪ Múltipla Escolha
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('checkbox')">
+                                    ☑️ Caixa de Seleção
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('date')">
+                                    📅 Data
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline" onclick="EditFormBuilder.addField('number')">
+                                    🔢 Número
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div id="fieldsContainer" class="fields-container">
+                                <!-- Campos serão carregados aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Prévia do Checklist -->
+                <section class="form-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">👁️ Prévia do Checklist</h2>
+                        </div>
+                        <div class="card-content">
+                            <div id="previewContainer" class="preview-container">
+                                <!-- Prévia será gerada aqui -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ações do Formulário -->
+                <section class="form-actions">
+                    <div class="d-flex justify-between gap-2">
+                        <button type="button" class="btn btn-secondary" onclick="window.history.back()">
+                            Cancelar
+                        </button>
+                        <div class="d-flex gap-2">
+                            <button type="button" id="previewBtn" class="btn btn-outline">
+                                👁️ Visualizar Prévia
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                💾 Salvar Alterações
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Smart Audit - Idealizado por:  <strong>Klynger Teixeira e Jhonata Rosas</strong> - Desenvolvido por: <strong>Ely Freitas Costa - FIELD VD</strong></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/edit-form-builder.js"></script>
+    
+    <style>
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .field-types {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .fields-container {
+            min-height: 200px;
+        }
+
+        .field-item {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .field-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .field-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .field-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .field-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .preview-container {
+            background: var(--background-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            min-height: 200px;
+        }
+
+        .form-actions {
+            position: sticky;
+            bottom: 0;
+            background: var(--surface-color);
+            padding: 1rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 2rem;
+        }
+
+        .option-item {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            align-items: center;
+        }
+
+        .option-item input {
+            flex: 1;
+        }
+
+        .remove-option {
+            background: none;
+            border: none;
+            color: var(--error-color);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .field-types {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .field-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions .d-flex {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+</html>

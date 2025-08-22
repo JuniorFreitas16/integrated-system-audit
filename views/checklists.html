@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<!-- views/checklists.html - Página de listagem de checklists -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gerenciar checklists de auditoria - Integrated System - Audit">
+    <title>Checklists - Integrated System - Audit</title>
+    
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Integrated System - Audit</a>
+                
+                <ul class="nav-links">
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/checklists" aria-current="page">Checklists</a></li>
+                    <li><a href="/audits">Auditorias</a></li>
+                    <li><a href="/reports">Relatórios</a></li>
+                    <li><a href="/create-checklist">Criar Checklist</a></li>
+                </ul>
+                
+                <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header mb-4">
+                <div class="d-flex justify-between align-center">
+                    <div>
+                        <h1>Checklists de Auditoria</h1>
+                        <p class="text-secondary">Gerencie seus checklists e inicie auditorias</p>
+                    </div>
+                    <a href="/create-checklist" class="btn btn-primary">
+                        ➕ Novo Checklist
+                    </a>
+                </div>
+            </section>
+
+            <!-- Filtros e Busca -->
+            <section class="filters-section mb-4">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="grid grid-3">
+                            <div class="form-group mb-0">
+                                <label for="searchInput" class="form-label">Buscar</label>
+                                <input 
+                                    type="text" 
+                                    id="searchInput" 
+                                    class="form-input" 
+                                    placeholder="Digite o nome do checklist..."
+                                >
+                            </div>
+                            
+                            <div class="form-group mb-0">
+                                <label for="categoryFilter" class="form-label">Categoria</label>
+                                <select id="categoryFilter" class="form-select">
+                                    <option value="">Todas as categorias</option>
+                                    <option value="Segurança">Segurança</option>
+                                    <option value="Qualidade">Qualidade</option>
+                                    <option value="Meio Ambiente">Meio Ambiente</option>
+                                    <option value="Produção">Produção</option>
+                                    <option value="Manutenção">Manutenção</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group mb-0">
+                                <label for="sortSelect" class="form-label">Ordenar por</label>
+                                <select id="sortSelect" class="form-select">
+                                    <option value="created_at_desc">Mais recentes</option>
+                                    <option value="created_at_asc">Mais antigos</option>
+                                    <option value="title_asc">Nome A-Z</option>
+                                    <option value="title_desc">Nome Z-A</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lista de Checklists -->
+            <section class="checklists-section">
+                <div id="checklistsGrid" class="grid grid-2">
+                    <!-- Loading state -->
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="skeleton skeleton-title"></div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text"></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-content">
+                            <div class="skeleton skeleton-title"></div>
+                            <div class="skeleton skeleton-text"></div>
+                            <div class="skeleton skeleton-text"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Empty state (hidden by default) -->
+                <div id="emptyState" class="text-center p-4" style="display: none;">
+                    <div class="card">
+                        <div class="card-content">
+                            <div style="font-size: 4rem; margin-bottom: 1rem;">📋</div>
+                            <h3>Nenhum checklist encontrado</h3>
+                            <p class="text-secondary mb-3">Comece criando seu primeiro checklist de auditoria.</p>
+                            <a href="/create-checklist" class="btn btn-primary">
+                                Criar Primeiro Checklist
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Integrated System - Audit - Idealizado por: <strong>Klynger Teixeira e Jhonata Rosas</strong> - Desenvolvido por: <strong>Ely Freitas Costa - FIELD VD</strong></p>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmação de Exclusão -->
+    <div id="deleteModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Confirmar Exclusão</h3>
+                <button class="modal-close" onclick="closeDeleteModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <p>Tem certeza que deseja excluir este checklist?</p>
+                <p class="text-error"><strong>Esta ação não pode ser desfeita.</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancelar</button>
+                <button id="confirmDeleteBtn" class="btn btn-error">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Styles -->
+    <style>
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/checklist.js"></script>
+</body>
+</html>

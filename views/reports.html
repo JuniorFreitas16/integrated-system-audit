@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!-- views/reports.html - Página de relatórios e análises -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Relatórios e análises de auditoria - Integrated System - Audit">
+    <title>Relatórios - Smart Audit</title>
+    
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/reports.css">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.3/index.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo">Integrated System - Audit</a>
+                
+                <ul class="nav-links">
+                    <li><a href="/">Dashboard</a></li>
+                    <li><a href="/checklists">Checklists</a></li>
+                    <li><a href="/audits">Auditorias</a></li>
+                    <li><a href="/reports" aria-current="page">Relatórios</a></li>
+                    <li><a href="/create-checklist">Criar Checklist</a></li>
+                </ul>
+                
+                <button class="menu-toggle" aria-label="Abrir menu">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header mb-4">
+                <div class="d-flex justify-between align-center">
+                    <div>
+                        <h1>Relatórios e Análises</h1>
+                        <p class="text-secondary">Análise detalhada dos dados de auditoria</p>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-outline" onclick="ReportManager.exportReport('pdf')">
+                            📄 Exportar PDF
+                        </button>
+                        <button class="btn btn-outline" onclick="ReportManager.exportReport('excel')">
+                            📊 Exportar Excel
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Filtros de Período -->
+            <section class="filters-section mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">🔍 Filtros de Análise</h3>
+                    </div>
+                    <div class="card-content">
+                        <div class="grid grid-4">
+                            <div class="form-group mb-0">
+                                <label for="periodFilter" class="form-label">Período</label>
+                                <select id="periodFilter" class="form-select">
+                                    <option value="7">Últimos 7 dias</option>
+                                    <option value="30" selected>Últimos 30 dias</option>
+                                    <option value="90">Últimos 90 dias</option>
+                                    <option value="365">Último ano</option>
+                                    <option value="custom">Período personalizado</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group mb-0">
+                                <label for="sectorFilter" class="form-label">Setor</label>
+                                <select id="sectorFilter" class="form-select">
+                                    <option value="">Todos os setores</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group mb-0">
+                                <label for="supplierFilter" class="form-label">Fornecedor</label>
+                                <select id="supplierFilter" class="form-select">
+                                    <option value="">Todos os fornecedores</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group mb-0">
+                                <label for="checklistFilter" class="form-label">Checklist</label>
+                                <select id="checklistFilter" class="form-select">
+                                    <option value="">Todos os checklists</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Período personalizado -->
+                        <div id="customPeriod" class="grid grid-2 mt-3" style="display: none;">
+                            <div class="form-group mb-0">
+                                <label for="startDate" class="form-label">Data Inicial</label>
+                                <input type="date" id="startDate" class="form-input">
+                            </div>
+                            <div class="form-group mb-0">
+                                <label for="endDate" class="form-label">Data Final</label>
+                                <input type="date" id="endDate" class="form-input">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- KPIs Principais -->
+            <section class="kpis-section mb-4">
+                <div class="grid grid-4">
+                    <div class="kpi-card">
+                        <div class="kpi-icon">📊</div>
+                        <div class="kpi-value" id="totalAudits">-</div>
+                        <div class="kpi-label">Total de Auditorias</div>
+                        <div class="kpi-trend" id="auditsTrend">-</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">✅</div>
+                        <div class="kpi-value" id="conformityRate">-</div>
+                        <div class="kpi-label">Taxa de Conformidade</div>
+                        <div class="kpi-trend" id="conformityTrend">-</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">⚠️</div>
+                        <div class="kpi-value" id="nonConformities">-</div>
+                        <div class="kpi-label">Não Conformidades</div>
+                        <div class="kpi-trend" id="nonConformitiesTrend">-</div>
+                    </div>
+                    
+                    <div class="kpi-card">
+                        <div class="kpi-icon">🎯</div>
+                        <div class="kpi-value" id="avgScore">-</div>
+                        <div class="kpi-label">Pontuação Média</div>
+                        <div class="kpi-trend" id="scoreTrend">-</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gráficos -->
+            <section class="charts-section">
+                <div class="grid grid-2 mb-4">
+                    <!-- Gráfico de Tendência -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📈 Tendência de Conformidade</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="trendChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Gráfico por Setor -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🏭 Conformidade por Setor</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="sectorChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-2 mb-4">
+                    <!-- Gráfico por Fornecedor -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🚚 Performance por Fornecedor</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="supplierChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- Gráfico de Distribuição -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📊 Distribuição de Resultados</h3>
+                        </div>
+                        <div class="card-content">
+                            <canvas id="distributionChart" width="400" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tabelas Detalhadas -->
+            <section class="tables-section">
+                <div class="grid grid-2">
+                    <!-- Top Não Conformidades -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">🔴 Principais Não Conformidades</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="table-container">
+                                <table class="table" id="nonConformitiesTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Item</th>
+                                            <th>Ocorrências</th>
+                                            <th>%</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="3" class="text-center">
+                                                <div class="loading"></div>
+                                                Carregando...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Ranking de Auditores -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">👥 Ranking de Auditores</h3>
+                        </div>
+                        <div class="card-content">
+                            <div class="table-container">
+                                <table class="table" id="auditorsTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Auditor</th>
+                                            <th>Auditorias</th>
+                                            <th>Média</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td colspan="3" class="text-center">
+                                                <div class="loading"></div>
+                                                Carregando...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Plano de Ação -->
+            <section class="action-plan-section mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Plano de Ação</h3>
+                        <button class="btn btn-primary" onclick="ActionPlan.addAction()">
+                            ➕ Nova Ação
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div id="actionPlanContainer">
+                            <!-- Ações serão carregadas dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <strong>&copy; 2025 Integrated System - Audit - Idealizado por: <strong>Klynger Teixeira e Jhonata Rosas</strong> - Desenvolvido por: <strong>Ely Freitas Costa - FIELD VD</strong></p>
+        </div>
+    </footer>
+
+    <!-- Modal de Nova Ação -->
+    <div id="actionModal" class="modal" style="display: none;">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nova Ação Corretiva</h3>
+                <button class="modal-close" onclick="ActionPlan.closeModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="actionForm">
+                    <div class="form-group">
+                        <label for="actionTitle" class="form-label">Título da Ação *</label>
+                        <input type="text" id="actionTitle" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="actionDescription" class="form-label">Descrição</label>
+                        <textarea id="actionDescription" class="form-textarea" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="grid grid-2">
+                        <div class="form-group">
+                            <label for="actionResponsible" class="form-label">Responsável *</label>
+                            <input type="text" id="actionResponsible" class="form-input" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="actionDeadline" class="form-label">Prazo *</label>
+                            <input type="date" id="actionDeadline" class="form-input" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="actionPriority" class="form-label">Prioridade</label>
+                        <select id="actionPriority" class="form-select">
+                            <option value="baixa">Baixa</option>
+                            <option value="media" selected>Média</option>
+                            <option value="alta">Alta</option>
+                            <option value="critica">Crítica</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="ActionPlan.closeModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="ActionPlan.saveAction()">Salvar Ação</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/reports.js"></script>
+    <script src="/js/action-plan.js"></script>
+</body>
+</html>

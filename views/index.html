@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<!-- views/index.html - Página principal (Dashboard) do Integrated System - Audit -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Audit - Sistema completo de auditoria com dashboard e criação de checklists">
+    <meta name="keywords" content="auditoria, checklist, dashboard, qualidade, segurança">
+    <meta name="author" content="Ely Freitas Costa - FIELD VD">
+    <title>Integrated System - Audit - Dashboard</title>
+    
+    <!-- Preload critical resources -->
+    <link rel="preload" href="/css/styles.css" as="style">
+    <link rel="preload" href="/css/dashboard.css" as="style">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Smart Audit - Dashboard">
+    <meta property="og:description" content="Sistema completo de auditoria com dashboard e criação de checklists">
+    <meta property="og:type" content="website">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="/" class="logo" aria-label="Smart Audit - Página inicial">Integrated System - Audit</a>
+                
+                <ul class="nav-links">
+                    <li><a href="/" aria-current="page">Dashboard</a></li>
+                    <li><a href="/checklists">Checklists</a></li>
+                    <li><a href="/audits">Auditorias</a></li>
+                    <li><a href="/reports">Relatórios</a></li>
+                    <li><a href="/create-checklist">Criar Checklist</a></li>
+                </ul>
+                
+                <button class="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false">
+                    ☰
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page Header -->
+            <section class="page-header mb-4">
+                <h1>Dashboard de Auditoria</h1>
+                <p class="text-secondary">Visão geral dos indicadores e resultados das auditorias</p>
+            </section>
+
+            <!-- Estatísticas Principais -->
+            <section class="dashboard-section">
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Stats serão carregadas dinamicamente -->
+                    <div class="stat-card">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Indicadores por Setor -->
+            <section class="dashboard-section">
+                <h2 class="section-title">
+                    🏭 Piores Setores
+                </h2>
+                <div class="table-container">
+                    <table class="table" id="sectorsTable">
+                        <thead>
+                            <tr>
+                                <th>Setor</th>
+                                <th class="text-center">Total de Itens</th>
+                                <th class="text-center">Não Conformidades</th>
+                                <th class="text-center">Taxa de Não Conformidade</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    <div class="loading"></div>
+                                    Carregando dados...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Indicadores por Fornecedor -->
+            <section class="dashboard-section">
+                <h2 class="section-title">
+                    🚚 Piores Fornecedores
+                </h2>
+                <div class="table-container">
+                    <table class="table" id="suppliersTable">
+                        <thead>
+                            <tr>
+                                <th>Fornecedor</th>
+                                <th class="text-center">Total de Itens</th>
+                                <th class="text-center">Não Conformidades</th>
+                                <th class="text-center">Taxa de Não Conformidade</th>
+                                <th class="text-center">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td colspan="5" class="text-center">
+                                    <div class="loading"></div>
+                                    Carregando dados...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Ações Rápidas -->
+            <section class="dashboard-section">
+                <h2 class="section-title">
+                    ⚡ Ações Rápidas
+                </h2>
+                <div class="grid grid-3">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📋 Nova Auditoria</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="mb-3">Iniciar uma nova auditoria usando um checklist existente.</p>
+                            <a href="/checklists" class="btn btn-primary">
+                                Iniciar Auditoria
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📝 Criar Checklist</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="mb-3">Criar um novo checklist personalizado para auditorias.</p>
+                            <a href="/create-checklist" class="btn btn-secondary">
+                                Criar Checklist
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">📊 Relatórios</h3>
+                        </div>
+                        <div class="card-content">
+                            <p class="mb-3">Visualizar relatórios detalhados e análises.</p>
+                            <a href="/reports" class="btn btn-outline">
+                                Ver Relatórios
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Integrated System - Audit - Idealizado por: <strong>Klynger Teixeira e Jhonata Rosas</strong> - Desenvolvido por: <strong>Ely Freitas Costa - FIELD VD</strong></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/js/main.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body> 
+</html>
